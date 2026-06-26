@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ceveku Career Assistant — AI chatbot untuk membantu CV, interview, dan pengembangan karier." />
+    <title>Ceveku Career Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css"
+      id="hljs-light"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css"
+      id="hljs-dark"
+      disabled
+    />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="brand-name">Ceveku</div>
+        </div>
+
+        <p class="tagline">Asisten kariermu untuk CV, interview, dan strategi melamar kerja.</p>
+
+        <button id="new-chat" class="btn-ghost" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Obrolan Baru</span>
+        </button>
+
+        <div class="suggestions">
+          <span class="suggestions-label">Coba tanyakan</span>
+          <button class="chip" type="button" data-prompt="Bantu saya membuat CV untuk posisi Frontend Developer">
+            Buat CV Frontend Developer
+          </button>
+          <button class="chip" type="button" data-prompt="Berikan tips interview kerja yang efektif">
+            Tips interview kerja
+          </button>
+          <button class="chip" type="button" data-prompt="Skill apa saja yang dibutuhkan untuk Data Analyst?">
+            Skill Data Analyst
+          </button>
+          <button class="chip" type="button" data-prompt="Bagaimana cara menulis ringkasan profil profesional di CV?">
+            Ringkasan profil CV
+          </button>
+        </div>
+
+        <button id="theme-toggle" class="btn-theme" type="button" aria-label="Ganti tema">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-header">
+          <div class="chat-header-title">
+            <div class="status-dot"></div>
+            <h1>Career Assistant</h1>
+          </div>
+          <span class="chat-header-sub">AI-powered oleh Gemini</span>
+        </header>
+
+        <div id="chat-box" class="chat-box"></div>
+
+        <form id="chat-form" class="composer">
+          <div class="composer-wrap">
+            <input type="text" id="user-input" placeholder="Tulis pertanyaan soal karier, CV, atau interview..." autocomplete="off" required />
+            <button type="submit" class="btn-send" aria-label="Kirim">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+              </svg>
+            </button>
+          </div>
+          <p class="composer-hint">Ceveku bisa membuat kesalahan. Selalu cek info penting.</p>
+        </form>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
